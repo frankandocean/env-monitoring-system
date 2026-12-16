@@ -13,6 +13,7 @@ import com.hn.it.envsys.service.StatisticsService;
 import com.hn.it.envsys.util.JwtUtil;
 import com.hn.it.envsys.util.R;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
@@ -39,15 +40,18 @@ public class AdminController {
     private StatisticsService statisticsService;
     @Autowired
     private JwtUtil jwtUtil;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     //管理员登录：用登录编码 admin_code
     @PostMapping("/login")
     public R login(@RequestBody Admin admin){
         try {
             QueryWrapper<Admin> qw = new QueryWrapper<>();
-            qw.eq("admin_code", admin.getAdminCode()).eq("password", admin.getPassword());
+            qw.eq("admin_code", admin.getAdminCode());
             Admin a = adminService.getOne(qw);
-            if(a == null)
+            if(a == null || admin.getPassword() == null
+                    || !passwordEncoder.matches(admin.getPassword(), a.getPassword()))
                 return new R(5000, "编码或密码错误", null);
 
             String token = jwtUtil.generateToken("admin:" + a.getAdminId());
@@ -105,6 +109,7 @@ public class AdminController {
             if(m != null)
                 return new R(5000, "该登录编码已存在", null);
 
+            gm.setPassword(passwordEncoder.encode(gm.getPassword()));
             gridMemberService.save(gm);
             return new R(2000, "添加成功", gm);
         }catch(Exception ex){
@@ -139,7 +144,7 @@ public class AdminController {
             if(gm.getRemarks() != null)  old.setRemarks(gm.getRemarks());
             //密码留空表示不修改
             if(gm.getPassword() != null && !gm.getPassword().trim().isEmpty())
-                old.setPassword(gm.getPassword());
+                old.setPassword(passwordEncoder.encode(gm.getPassword()));
             old.setState(gm.getState());
 
             gridMemberService.updateById(old);

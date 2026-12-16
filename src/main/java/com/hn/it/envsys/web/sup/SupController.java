@@ -13,6 +13,7 @@ import com.hn.it.envsys.service.SupervisorService;
 import com.hn.it.envsys.util.JwtUtil;
 import com.hn.it.envsys.util.R;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
@@ -37,6 +38,8 @@ public class SupController {
     private StatisticsService statisticsService;
     @Autowired
     private JwtUtil jwtUtil;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     //从 token 里的 "sup:手机号" 解析出当前登录手机号
     private String currentTelId(String loginUser){
@@ -55,6 +58,7 @@ public class SupController {
             if(s != null)
                 return new R(5000, "该手机号已注册", null);
 
+            supervisor.setPassword(passwordEncoder.encode(supervisor.getPassword()));
             supervisorService.save(supervisor);
             return new R(2000, "注册成功", supervisor);
         }catch(Exception ex){
@@ -68,7 +72,8 @@ public class SupController {
     public R login(@RequestBody Supervisor supervisor){
         try {
             Supervisor s = supervisorService.getById(supervisor.getTelId());
-            if(s == null || !s.getPassword().equals(supervisor.getPassword()))
+            if(s == null || supervisor.getPassword() == null
+                    || !passwordEncoder.matches(supervisor.getPassword(), s.getPassword()))
                 return new R(5000, "手机号或密码错误", null);
 
             String token = jwtUtil.generateToken("sup:" + s.getTelId());

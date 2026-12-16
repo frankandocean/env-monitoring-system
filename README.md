@@ -4,11 +4,32 @@
 架构：1 个 SpringBoot 后端 + 4 个 Vue 前端
 （sup-vue 公众 / grid-vue 网格员 / admin-vue 管理员 / nepv-vue 决策者大屏）。
 
+## 启动前：设置环境变量
+
+数据库密码和 JWT 密钥不再写入仓库，必须通过环境变量提供：
+
+| 变量 | 说明 |
+|---|---|
+| `DB_USERNAME` | MySQL 用户名，未设置时默认为 `root` |
+| `DB_PASSWORD` | MySQL 密码，**必填** |
+| `JWT_SECRET` | JWT 签名密钥，**必填**，至少 32 字节的随机串 |
+
+PowerShell 示例（在启动后端的同一个终端里执行）：
+
+```powershell
+$env:DB_USERNAME = 'root'
+$env:DB_PASSWORD = '你的 MySQL 密码'
+$env:JWT_SECRET = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+```
+
+IDEA 运行配置里也可以配置同名环境变量。缺少变量或 `JWT_SECRET` 少于 32 字节时，后端会直接启动失败并提示原因——这是有意为之，不要用默认密钥绕过。
+
 ## 克隆后怎么跑（三步）
 
 ### 第 1 步：数据库
 用 Navicat（或 mysql 命令行）执行 `db/nep.sql`，会自动建库 **`nep`**、建表并插入基础数据。
-然后检查 `src/main/resources/application.yml` 里的数据库账号密码是否和你本机一致（默认 root/123456）。
+然后设置上文的 `DB_USERNAME` / `DB_PASSWORD`。
+`db/nep.sql` 中的演示账号密码已经全部改成 BCrypt 哈希；如果你本机以前导入过旧版数据库，请**重新导入**（或自行把旧明文密码重置为 BCrypt 哈希），否则旧账号无法登录。
 
 ### 第 2 步：后端（二选一）
 - **IDEA（推荐）**：打开工程等 Maven 依赖下载完，右侧运行配置里选 `env-sys后端(8080)` 点绿色箭头；
@@ -56,7 +77,7 @@
 >
 > 停止全部前端：双击根目录的 **`停止前端.bat`**，或直接关闭启动窗口。
 >
-> 测试账号：公众端 `13147859658 / 123`（柯镇恶，也可自己注册）；网格员端 `caocao / 123`（曹操，另有 liubei、sunquan）；管理端 `admin / 123`。
+> 演示账号（密码均为 `123`，仅用于本地演示，请勿用于公网部署）：公众端 `13147859658`（柯镇恶，也可自己注册）；网格员端 `caocao`（曹操，另有 liubei、sunquan）；管理端 `admin`。数据库中只保存密码的 BCrypt 哈希。
 >
 > 启动器实现见 `tools/dev-all.mjs`（纯 Node 脚本，日志带 `[main]/[sup]/[grid]/[admin]` 前缀），
 > 两个 `.bat` 只是两行外壳；这样做是为了避开 Windows 批处理的中文编码坑。
@@ -64,7 +85,7 @@
 > 开发态用 Vite 自带 proxy（见 `vue/main-vue/main-vue/vite.config.js`）；
 > 若要用 nginx 演示，同目录下 `nginx.conf` 已配好等价规则，监听 80。
 
-## 业务流程（演示/答辩动线）
+## 业务流程（演示路径）
 
 公众端注册登录 → 举报污染（选省市、填地址与描述）→ 管理员在举报管理里**指派网格员** →
 网格员在待核实列表**去核实**、填写 SO2/CO/SPM 监测数据（等级由 AQI 字典自动计算）→
@@ -83,7 +104,7 @@ AQI 等级分布环形图、近 12 个月趋势折线、确认总数/良好数/�
 对应接口（均免登录）：`/statistics/listProvinceItemTotalStatis`、`listAqiDistributeTotalStatis`、
 `listAqiTrendTotalStatis`、`getAqiCount`、`getAqiGoodCount`、`getProvinceCoverage`、`getCityCoverage`。
 
-> `vue/nepv-vue` 是同一套大屏的**独立运行版本**（对应实验手册的第四端 NEPV，端口 8084），
+> `vue/nepv-vue` 是同一套大屏的**独立运行版本**（端口 8084），
 > 仅在需要单独演示大屏时才用 `启动前端.bat` 拉起，日常演示不必启动。
 
 ## 管理端统计菜单
@@ -117,7 +138,14 @@ AQI 等级分布环形图、近 12 个月趋势折线、确认总数/良好数/�
 
 **身份绑定**：业务层凡是涉及"我是谁"的判断（删除自己的举报、网格员提交核实数据等），
 一律以 token 中的身份声明为准（`@RequestAttribute("loginUser")`），
-**不接受前端传入的 telId / gmId**，从根上杜绝水平越权（IDOR）。
+不接受前端传入的 telId / gmId，避免直接信任客户端提交的身份参数。
+
+**密码与密钥**：
+
+- 登录密码使用 BCrypt 加盐哈希保存（`BCryptPasswordEncoder`），数据库 `password` 字段长度 100；
+  登录时用 `matches` 校验，实体类的 `password` 字段标记为 `WRITE_ONLY`，不会随查询/登录响应返回。
+- JWT 密钥只从 `JWT_SECRET` 环境变量读取并在启动时校验长度；数据库密码只从 `DB_PASSWORD` 读取。
+- 这是一个教学/演示项目：没有验证码、登录限流、refresh token、HTTPS 终止等生产能力，公网部署前需要继续加固。
 
 ## 常见问题
 

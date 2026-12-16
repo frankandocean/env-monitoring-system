@@ -3,6 +3,7 @@ package com.hn.it.envsys.util;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -22,6 +23,16 @@ public class JwtUtil {
 
     @Value("${jwt.exp}")
     private long exp;//有效期，毫秒
+
+    @PostConstruct
+    void validateSecret() {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("JWT_SECRET 必须是至少 32 字节的随机字符串");
+        }
+        if (exp <= 0) {
+            throw new IllegalStateException("jwt.exp 必须大于 0");
+        }
+    }
 
     //根据用户账号生成token
     public String generateToken(String subject){

@@ -18,7 +18,7 @@ DROP TABLE IF EXISTS `admins`;
 CREATE TABLE `admins` (
   `admin_id` int(11) NOT NULL AUTO_INCREMENT COMMENT '系统管理员编号',
   `admin_code` varchar(20) NOT NULL COMMENT '系统管理员登录编码',
-  `password` varchar(20) NOT NULL COMMENT '系统管理员登录密码',
+  `password` varchar(100) NOT NULL COMMENT '系统管理员登录密码（BCrypt 哈希）',
   `remarks` varchar(200) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`admin_id`),
   UNIQUE KEY `dis_code` (`admin_code`)
@@ -30,7 +30,7 @@ CREATE TABLE `admins` (
 DROP TABLE IF EXISTS `supervisor`;
 CREATE TABLE `supervisor` (
   `tel_id` varchar(11) NOT NULL COMMENT '公众监督员编号（即手机号码）',
-  `password` varchar(20) NOT NULL COMMENT '公众监督员登录密码',
+  `password` varchar(100) NOT NULL COMMENT '公众监督员登录密码（BCrypt 哈希）',
   `real_name` varchar(20) NOT NULL COMMENT '公众监督员真实姓名',
   `birthday` varchar(20) NOT NULL COMMENT '公众监督员出生日期',
   `sex` int(11) NOT NULL DEFAULT '1' COMMENT '公众监督员性别（1：男；0：女）',
@@ -46,7 +46,7 @@ CREATE TABLE `grid_member` (
   `gm_id` int(11) NOT NULL AUTO_INCREMENT COMMENT '网格员编号',
   `gm_name` varchar(20) NOT NULL COMMENT '网格员名称',
   `gm_code` varchar(20) NOT NULL COMMENT '网格员登录编码',
-  `password` varchar(20) NOT NULL COMMENT '格网员登录密码',
+  `password` varchar(100) NOT NULL COMMENT '格网员登录密码（BCrypt 哈希）',
   `province_id` int(11) NOT NULL COMMENT '网格区域：省编号',
   `city_id` int(11) NOT NULL COMMENT '网格区域：市编号',
   `tel` varchar(20) NOT NULL COMMENT '联系电话',
@@ -152,7 +152,7 @@ CREATE TABLE `statistics` (
 -- ----------------------------
 -- Records 
 -- ----------------------------
-INSERT INTO `admins` VALUES ('1', 'admin', '123', null);
+INSERT INTO `admins` VALUES ('1', 'admin', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', null);
 INSERT INTO `aqi` VALUES ('1', '一', '优', '#02E300', '空气质量令人满意，基本无空气污染', '各类人群可正常活动', '0', '50', '0', '5', '0', '35', null);
 INSERT INTO `aqi` VALUES ('2', '二', '良', '#FFFF00', '空气质量可接受，但某些污染物口能对极少数异常敏感人群健康有较弱影响', '极少数异常敏感人群应减少户外活动', '51', '150', '6', '10', '36', '75', null);
 INSERT INTO `aqi` VALUES ('3', '三', '轻度污染', '#FF7E00', '易感人群症状有轻度加剧，健康人群出现刺激症状', '儿童、老年人及心脏病、呼吸系统疾病患者应减少长时间、高强度的户外锻炼', '151', '475', '11', '35', '76', '115', null);
@@ -215,40 +215,40 @@ INSERT INTO `grid_city` VALUES ('14', '南昌市', '14', null);
 INSERT INTO `grid_city` VALUES ('15', '济南市', '15', null);
 INSERT INTO `grid_city` VALUES ('16', '郑州市', '16', null);
 INSERT INTO `grid_city` VALUES ('17', '大连市', '6', null);
-INSERT INTO `grid_member` VALUES ('1', '曹操', 'caocao', '123', '1', '1', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('2', '刘备', 'liubei', '123', '2', '2', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('3', '孙权', 'sunquan', '123', '3', '3', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('4', '关羽', 'guanyu', '123', '4', '4', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('5', '张飞', 'zhangfei', '123', '5', '5', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('6', '诸葛亮', 'zhugeliang', '123', '6', '6', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('7', '赵云', 'zhaoyun', '123', '7', '7', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('8', '黄忠', 'huangzhong', '123', '8', '8', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('9', '马超', 'machao', '123', '9', '9', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('10', '魏延', 'weiyan', '123', '10', '10', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('11', '法正', 'fazheng', '123', '11', '11', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('12', '庞统', 'pangtong', '123', '12', '12', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('13', '周瑜', 'zhouyu', '123', '13', '13', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('14', '司马懿', 'simayi', '123', '14', '14', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('15', '徐庶', 'xushu', '123', '15', '15', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('16', '曹丕', 'caopi', '123', '16', '16', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('17', '曹植', 'caozhi', '123', '6', '6', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('18', '郭嘉', 'guojia', '123', '6', '6', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('19', '荀彧', 'xunyu', '123', '6', '6', '12687643458', '1', null);
-INSERT INTO `grid_member` VALUES ('20', '张辽', 'zhangliao', '123', '6', '17', '12687643458', '1', null);
-INSERT INTO `grid_member` VALUES ('21', '徐晃', 'xuhuang', '123', '6', '17', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('22', '许褚', 'xuchu', '123', '6', '1', '12687643458', '1', null);
-INSERT INTO `grid_member` VALUES ('23', '典韦', 'dianwei', '123', '1', '2', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('24', '张郃', 'zhanghe', '123', '2', '3', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('25', '于禁', 'yujin', '123', '3', '4', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('26', '乐进', 'yuejin', '123', '4', '5', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('27', '李典', 'lidian', '123', '5', '6', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('28', '曹仁', 'caoren', '123', '6', '7', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('29', '文聘', 'wenpin', '123', '7', '8', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('30', '曹洪', 'caohong', '123', '8', '9', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('31', '曹真', 'caozhen', '123', '9', '10', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('32', '夏侯渊', 'xiahouyuan', '123', '10', '10', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('33', '姜维', 'jiangwei', '123', '11', '11', '12687643458', '0', null);
-INSERT INTO `grid_member` VALUES ('34', '陆逊', 'luxun', '123', '12', '12', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('1', '曹操', 'caocao', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '1', '1', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('2', '刘备', 'liubei', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '2', '2', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('3', '孙权', 'sunquan', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '3', '3', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('4', '关羽', 'guanyu', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '4', '4', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('5', '张飞', 'zhangfei', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '5', '5', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('6', '诸葛亮', 'zhugeliang', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '6', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('7', '赵云', 'zhaoyun', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '7', '7', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('8', '黄忠', 'huangzhong', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '8', '8', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('9', '马超', 'machao', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '9', '9', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('10', '魏延', 'weiyan', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '10', '10', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('11', '法正', 'fazheng', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '11', '11', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('12', '庞统', 'pangtong', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '12', '12', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('13', '周瑜', 'zhouyu', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '13', '13', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('14', '司马懿', 'simayi', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '14', '14', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('15', '徐庶', 'xushu', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '15', '15', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('16', '曹丕', 'caopi', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '16', '16', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('17', '曹植', 'caozhi', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '6', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('18', '郭嘉', 'guojia', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '6', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('19', '荀彧', 'xunyu', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '6', '12687643458', '1', null);
+INSERT INTO `grid_member` VALUES ('20', '张辽', 'zhangliao', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '17', '12687643458', '1', null);
+INSERT INTO `grid_member` VALUES ('21', '徐晃', 'xuhuang', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '17', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('22', '许褚', 'xuchu', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '1', '12687643458', '1', null);
+INSERT INTO `grid_member` VALUES ('23', '典韦', 'dianwei', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '1', '2', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('24', '张郃', 'zhanghe', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '2', '3', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('25', '于禁', 'yujin', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '3', '4', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('26', '乐进', 'yuejin', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '4', '5', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('27', '李典', 'lidian', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '5', '6', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('28', '曹仁', 'caoren', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '6', '7', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('29', '文聘', 'wenpin', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '7', '8', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('30', '曹洪', 'caohong', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '8', '9', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('31', '曹真', 'caozhen', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '9', '10', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('32', '夏侯渊', 'xiahouyuan', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '10', '10', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('33', '姜维', 'jiangwei', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '11', '11', '12687643458', '0', null);
+INSERT INTO `grid_member` VALUES ('34', '陆逊', 'luxun', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '12', '12', '12687643458', '0', null);
 INSERT INTO `grid_province` VALUES ('1', '北京市', '京', null);
 INSERT INTO `grid_province` VALUES ('2', '天津市', '津', null);
 INSERT INTO `grid_province` VALUES ('3', '河北省', '冀', null);
@@ -304,32 +304,32 @@ INSERT INTO `statistics` VALUES ('36', '11', '11', '金湖区响水路东海社�
 INSERT INTO `statistics` VALUES ('37', '11', '11', '尚志区友谊路友谊社区', '897', '5', '23', '3', '156', '5', '5', '2022-08-26', '13:29:25', '33', '13045825698', '环境污染了，污染了的不仅是环境，更是健康。', null);
 INSERT INTO `statistics` VALUES ('38', '6', '17', '甘井子区凌风街乘风社区', '564', '4', '25', '3', '123', '4', '4', '2022-10-27', '17:01:52', '21', '17345988896', '月黑风高，空气浑浊，难道是杀人夜？', null);
 INSERT INTO `statistics` VALUES ('39', '4', '4', '西山区解放大路1-258-6号', '56', '2', '23', '3', '78', '3', '3', '2022-11-03', '11:10:57', '4', '17645614561', '雾朦胧，鸟朦胧，一切都朦胧。', null);
-INSERT INTO `supervisor` VALUES ('13147859658', '123', '柯镇恶', '1984-12-09', '1', null);
-INSERT INTO `supervisor` VALUES ('13245871254', '123', '朱聪', '1985-02-07', '1', null);
-INSERT INTO `supervisor` VALUES ('13369852458', '123', '郭靖', '2000-10-12', '1', null);
-INSERT INTO `supervisor` VALUES ('13512345678', '123', '梅超风', '1996-07-24', '0', null);
-INSERT INTO `supervisor` VALUES ('13512345688', '123', '王五', '2001-06-06', '0', null);
-INSERT INTO `supervisor` VALUES ('13545645612', '123', '谭处端', '1985-09-28', '1', null);
-INSERT INTO `supervisor` VALUES ('13566987452', '123', '欧阳克', '2000-09-08', '1', null);
-INSERT INTO `supervisor` VALUES ('13655669988', '123', '刘处玄', '1985-10-10', '1', null);
-INSERT INTO `supervisor` VALUES ('13688998874', '123', '陆乘风', '1996-02-07', '1', null);
-INSERT INTO `supervisor` VALUES ('13758745632', '123', '丘处机', '1985-11-14', '1', null);
-INSERT INTO `supervisor` VALUES ('13847895623', '123', '王处一', '1986-05-25', '1', null);
-INSERT INTO `supervisor` VALUES ('13900240032', '123', '郝大通', '1986-07-07', '1', null);
-INSERT INTO `supervisor` VALUES ('13954754744', '123', '陈玄风', '1995-12-13', '1', null);
-INSERT INTO `supervisor` VALUES ('14555889874', '123', '张阿生', '1985-12-17', '1', null);
-INSERT INTO `supervisor` VALUES ('14955226688', '123', '段智兴', '1979-09-28', '1', null);
-INSERT INTO `supervisor` VALUES ('15353245698', '123', '洪七公', '1980-02-16', '1', null);
-INSERT INTO `supervisor` VALUES ('15544523687', '123', '韩宝驹', '1985-06-30', '1', null);
-INSERT INTO `supervisor` VALUES ('15560023569', '123', '曲灵风', '1995-12-25', '1', null);
-INSERT INTO `supervisor` VALUES ('15655881122', '123', '南希仁', '1985-10-02', '1', null);
-INSERT INTO `supervisor` VALUES ('15800556874', '123', '孙不二', '1986-11-04', '0', null);
-INSERT INTO `supervisor` VALUES ('17345988896', '123', '欧阳锋', '1980-11-13', '1', null);
-INSERT INTO `supervisor` VALUES ('17522112211', '123', '马钰', '1984-06-21', '1', null);
-INSERT INTO `supervisor` VALUES ('17645614561', '123', '瑛姑', '1986-04-20', '0', null);
-INSERT INTO `supervisor` VALUES ('17733658965', '123', '黄药师', '1981-09-09', '1', null);
-INSERT INTO `supervisor` VALUES ('18065895234', '123', '王重阳', '1970-10-25', '1', null);
-INSERT INTO `supervisor` VALUES ('18165214789', '123', '周伯通', '1976-06-23', '1', null);
-INSERT INTO `supervisor` VALUES ('18558743311', '123', '全金发', '1986-01-06', '1', null);
-INSERT INTO `supervisor` VALUES ('18655441236', '123', '韩小莹', '1986-04-19', '0', null);
-INSERT INTO `supervisor` VALUES ('18925321123', '123', '杨康', '2000-11-15', '1', null);
+INSERT INTO `supervisor` VALUES ('13147859658', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '柯镇恶', '1984-12-09', '1', null);
+INSERT INTO `supervisor` VALUES ('13245871254', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '朱聪', '1985-02-07', '1', null);
+INSERT INTO `supervisor` VALUES ('13369852458', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '郭靖', '2000-10-12', '1', null);
+INSERT INTO `supervisor` VALUES ('13512345678', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '梅超风', '1996-07-24', '0', null);
+INSERT INTO `supervisor` VALUES ('13512345688', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '王五', '2001-06-06', '0', null);
+INSERT INTO `supervisor` VALUES ('13545645612', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '谭处端', '1985-09-28', '1', null);
+INSERT INTO `supervisor` VALUES ('13566987452', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '欧阳克', '2000-09-08', '1', null);
+INSERT INTO `supervisor` VALUES ('13655669988', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '刘处玄', '1985-10-10', '1', null);
+INSERT INTO `supervisor` VALUES ('13688998874', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '陆乘风', '1996-02-07', '1', null);
+INSERT INTO `supervisor` VALUES ('13758745632', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '丘处机', '1985-11-14', '1', null);
+INSERT INTO `supervisor` VALUES ('13847895623', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '王处一', '1986-05-25', '1', null);
+INSERT INTO `supervisor` VALUES ('13900240032', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '郝大通', '1986-07-07', '1', null);
+INSERT INTO `supervisor` VALUES ('13954754744', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '陈玄风', '1995-12-13', '1', null);
+INSERT INTO `supervisor` VALUES ('14555889874', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '张阿生', '1985-12-17', '1', null);
+INSERT INTO `supervisor` VALUES ('14955226688', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '段智兴', '1979-09-28', '1', null);
+INSERT INTO `supervisor` VALUES ('15353245698', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '洪七公', '1980-02-16', '1', null);
+INSERT INTO `supervisor` VALUES ('15544523687', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '韩宝驹', '1985-06-30', '1', null);
+INSERT INTO `supervisor` VALUES ('15560023569', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '曲灵风', '1995-12-25', '1', null);
+INSERT INTO `supervisor` VALUES ('15655881122', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '南希仁', '1985-10-02', '1', null);
+INSERT INTO `supervisor` VALUES ('15800556874', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '孙不二', '1986-11-04', '0', null);
+INSERT INTO `supervisor` VALUES ('17345988896', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '欧阳锋', '1980-11-13', '1', null);
+INSERT INTO `supervisor` VALUES ('17522112211', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '马钰', '1984-06-21', '1', null);
+INSERT INTO `supervisor` VALUES ('17645614561', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '瑛姑', '1986-04-20', '0', null);
+INSERT INTO `supervisor` VALUES ('17733658965', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '黄药师', '1981-09-09', '1', null);
+INSERT INTO `supervisor` VALUES ('18065895234', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '王重阳', '1970-10-25', '1', null);
+INSERT INTO `supervisor` VALUES ('18165214789', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '周伯通', '1976-06-23', '1', null);
+INSERT INTO `supervisor` VALUES ('18558743311', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '全金发', '1986-01-06', '1', null);
+INSERT INTO `supervisor` VALUES ('18655441236', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '韩小莹', '1986-04-19', '0', null);
+INSERT INTO `supervisor` VALUES ('18925321123', '$2a$10$Am.i7n8JomA83asn2PbfUe49wwCpbTKAojs5HWduBdq6Zz7eYnWne', '杨康', '2000-11-15', '1', null);

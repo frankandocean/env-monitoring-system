@@ -15,6 +15,7 @@ import com.hn.it.envsys.service.StatisticsService;
 import com.hn.it.envsys.util.JwtUtil;
 import com.hn.it.envsys.util.R;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.text.SimpleDateFormat;
@@ -41,6 +42,8 @@ public class GridController {
     private AqiService aqiService;
     @Autowired
     private JwtUtil jwtUtil;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     //从 token 里的 "gm:网格员id" 解析出当前登录网格员id
     private int currentGmId(String loginUser){
@@ -52,9 +55,10 @@ public class GridController {
     public R login(@RequestBody GridMember gm){
         try {
             QueryWrapper<GridMember> qw = new QueryWrapper<>();
-            qw.eq("gm_code", gm.getGmCode()).eq("password", gm.getPassword());
+            qw.eq("gm_code", gm.getGmCode());
             GridMember m = gridMemberService.getOne(qw);
-            if(m == null)
+            if(m == null || gm.getPassword() == null
+                    || !passwordEncoder.matches(gm.getPassword(), m.getPassword()))
                 return new R(5000, "编码或密码错误", null);
 
             String token = jwtUtil.generateToken("gm:" + m.getGmId());
