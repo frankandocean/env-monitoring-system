@@ -1,0 +1,13 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Microsoft YaHei', system-ui, sans-serif;
+  background: #0a2a63;
+  color: #17233d;
+}
+a {
+  color: inherit;
+}

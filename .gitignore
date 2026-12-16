@@ -1,0 +1,22 @@
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+.idea/
+*.iml
+.vscode/
+
+node_modules/
+dist/
+
+*.zip
+*.rar
+*.log
+
+.DS_Store
+teacher-ref/
+
+# vue 各自独立安装产生的 lock，不入库避免冲突
+vue/*/package-lock.json
+.workbuddy/
